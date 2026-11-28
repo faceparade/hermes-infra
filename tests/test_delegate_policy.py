@@ -13,7 +13,7 @@ spec.loader.exec_module(p)
 class PolicyTests(unittest.TestCase):
     def test_fail_closed(self):
         with tempfile.TemporaryDirectory() as d:
-            root=Path(d); now=int(time.time()); name="vendor/model:free"
+            root=Path(d); now=int(time.time())+2; name="vendor/model:free"
             def write(k,v): (root/k).write_text(json.dumps(v))
             goal={"goal":"synthetic task"}
             self.assertEqual(p.propose(goal,root,now)["action"],"block")
